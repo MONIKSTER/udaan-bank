@@ -1,46 +1,78 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Udaan Bank (school project) – Play-money banking</title>
+<title>Udaan Bank NetBanking</title>
 <style>
-body{font:16px/1.5 system-ui,sans-serif;background:#f6f8fc;color:#14213d;max-width:640px;margin:auto;padding:16px}
-.c{background:#fff;border:1px solid #d9e0ee;border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
-input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #d9e0ee;margin:4px 0;width:100%;box-sizing:border-box}
-button{background:#1f3a93;color:#fff;cursor:pointer}.w{background:#fff1e6;border-color:#e8650a}[hidden]{display:none}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#eef2f9;color:#14213d}
+header{background:#1f3a93;color:#fff;border-bottom:4px solid #e8650a;padding:14px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+header b{font-size:1.3rem}header small{opacity:.85}
+main{max-width:1000px;margin:auto;padding:16px}
+.c{background:#fff;border:1px solid #d9e0ee;border-radius:14px;padding:18px;margin-bottom:14px;overflow-wrap:anywhere}
+h3{margin:0 0 10px}
+input,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #cdd6ea;width:100%;margin:5px 0}
+button{background:#1f3a93;color:#fff;border:0;cursor:pointer;font-weight:600}
+button.s{background:#e8edfb;color:#1f3a93}
+#auth{max-width:400px;margin:30px auto}
+#app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px}
+nav{display:flex;flex-direction:column}nav button{background:#fff;color:#14213d;text-align:left}nav button.on{background:#e8650a;color:#fff}
+.bc{background:linear-gradient(135deg,#1f3a93,#3557c9);color:#fff}
+#bal{font-size:2.1rem;font-weight:800}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#hist div,#fds div,#people>div{padding:10px 0;border-bottom:1px solid #e6ebf5}
+#qr{width:max-content;margin:auto;padding:12px;background:#fff}
+#msg{min-height:1.5em;font-weight:600;color:#b84d00;text-align:center;margin:0 0 8px}
+footer{text-align:center;color:#66728f;font-size:.8rem;padding:20px}
+@media(max-width:700px){#app{display:block}nav{flex-direction:row;overflow-x:auto;gap:6px;position:sticky;top:0;background:#eef2f9}nav button{width:auto;white-space:nowrap}}
 </style></head><body>
-<h1>Udaan Bank</h1>
-<div class="c w">School project. All money is fake. Never enter real bank details or a password you use elsewhere.</div>
+<header><b>Udaan Bank</b><small>NetBanking</small></header>
+<main>
 <p id="msg" role="status"></p>
-<div id="auth" class="c"><input id="name" placeholder="Name (new accounts)"><input id="email" type="email" placeholder="Email (a made-up one is fine)"><input id="pw" type="password" placeholder="New project-only password"><button id="in">Log in</button><button id="up">Create account</button></div>
+<div id="auth" class="c"><h3>Welcome</h3><input id="name" placeholder="Full name (new accounts only)"><input id="email" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Udaan password"><button id="in">Log in</button><button id="up" class="s">Open new account</button></div>
 <div id="app" hidden>
-<div class="c"><b id="who"></b><div id="bal"></div><button id="out">Log out</button></div>
-<div class="c"><h3>My QR (receive play money)</h3><div id="qr" style="background:#fff;padding:16px;width:max-content;margin:auto"></div><p id="uid"></p></div>
+<nav><button data-v="home">Accounts</button><button data-v="upi">UPI &amp; QR</button><button data-v="dep">Deposits</button><button data-v="book">Passbook</button><button data-v="me">Profile</button><button data-v="staff" id="stab" hidden>Staff desk</button></nav>
+<div>
+<section data-p="home">
+<div class="c bc"><div id="who"></div><small>Available balance</small><div id="bal"></div><div>Account no: <b id="ano"></b></div><div id="uid"></div></div>
+<div class="c"><h3>Quick services</h3><div class="q"><button data-v="upi">Send money</button><button data-v="upi">Scan QR</button><button data-v="dep">Open FD</button><button data-v="book">Passbook</button></div></div>
+</section>
+<section data-p="upi">
+<div class="c"><h3>Send money</h3><input id="to" placeholder="UPI ID or account number"><input id="amt" type="number" placeholder="Amount (₹)"><button id="send">Pay</button></div>
 <div class="c"><h3>Scan and pay</h3><button id="scan">Scan QR with camera</button><div id="reader"></div></div>
-<div class="c"><h3>Send money</h3><input id="to" placeholder="Play UPI ID or account number"><input id="amt" type="number" placeholder="Amount"><button id="send">Pay</button></div>
-<div class="c"><h3>Fixed Deposit (7%)</h3><input id="fa" type="number" placeholder="Amount"><input id="fy" type="number" placeholder="Years (1-10)"><button id="fd">Open FD</button><div id="fds"></div></div>
-<div class="c"><h3>History</h3><div id="hist"></div></div>
-<div id="staff" class="c" hidden><h3>Employee dashboard</h3><div id="people"></div></div>
-</div>
+<div class="c"><h3>My QR</h3><div id="qr"></div><button id="copy" class="s">Copy my UPI ID</button></div>
+</section>
+<section data-p="dep">
+<div class="c"><h3>Fixed Deposit (7% a year)</h3><input id="fa" type="number" placeholder="Amount (₹)"><input id="fy" type="number" placeholder="Years (1-10)"><button id="fd">Open FD</button><div id="fds"></div></div>
+<div class="c"><h3>Goal Jar</h3><p id="jar"></p><button id="brk" class="s">Move jar money to balance</button></div>
+</section>
+<section data-p="book"><div class="c"><h3>Passbook (last 15)</h3><div id="hist"></div></div></section>
+<section data-p="me"><div class="c"><h3>Profile</h3><p id="info"></p><input id="np" type="password" placeholder="New password"><button id="chg">Change password</button><button id="out" class="s">Log out</button></div></section>
+<section data-p="staff"><div id="staff" class="c"><h3>Staff desk</h3><div id="people"></div></div></section>
+</div></div>
+</main>
+<footer>Udaan Bank is a demo bank. Balances are virtual and have no cash value.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="config.js"></script>
 <script>
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
 async function run(p,ok){const{error}=await p;say(error?error.message:ok);await load()}
 async function load(){
  const{data:{user}}=await db.auth.getUser();$('auth').hidden=!!user;$('app').hidden=!user;
- if(!user){['hist','fds','people'].forEach(i=>$(i).textContent='');$('staff').hidden=true;return}
+ if(!user){['hist','fds','people'].forEach(i=>$(i).textContent='');$('stab').hidden=true;show('home');return}
  const{data:me,error}=await db.from('profiles').select().eq('id',user.id).single();if(error)return say(error.message);
- $('who').textContent=me.name+' · '+me.acct+(me.frozen?' (frozen)':'');
- $('bal').textContent='Balance ₹'+me.balance+' · Goal Jar ₹'+me.jar;
+ $('who').textContent=me.name+(me.frozen?' (account frozen)':'');
+ $('bal').textContent=inr(me.balance);$('ano').textContent=me.acct;$('jar').textContent='Saved from round-ups: '+inr(me.jar);
+ $('info').textContent=me.name+' · '+user.email+' · '+me.role;
  const t=await db.from('txns').select().eq('user_id',user.id).order('id',{ascending:false}).limit(15);
- $('hist').textContent='';(t.data||[]).forEach(x=>el('div',x.note+': ₹'+x.amount,$('hist')));
+ $('hist').textContent='';(t.data||[]).forEach(x=>el('div',new Date(x.at).toLocaleDateString('en-IN')+' · '+x.note+' · '+(x.amount>0?'+':'')+inr(x.amount),$('hist')));
  const f=await db.from('fds').select().eq('user_id',user.id);
  $('fds').textContent='';(f.data||[]).forEach(x=>el('div','₹'+x.amount+' for '+x.years+' yr → ₹'+x.maturity,$('fds')));
  $('qr').textContent='';new QRCode($('qr'),{text:location.origin+location.pathname+'?to='+me.acct,width:200,height:200});
- $('uid').textContent='Play UPI ID: '+me.acct+'@udaan';
- $('staff').hidden=me.role!=='employee';$('people').textContent='';
+ $('uid').textContent='UPI ID: '+me.acct+'@udaan';
+ $('stab').hidden=me.role!=='employee';$('people').textContent='';
  if(me.role!=='employee')return;
  const a=await db.from('profiles').select().order('name');
  (a.data||[]).forEach(p=>{const d=el('div','',$('people'));el('p',p.name+' · '+p.acct+' · ₹'+p.balance,d);
@@ -69,5 +101,10 @@ $('scan').onclick=async()=>{
  catch(e){say('Camera did not start. Allow camera permission and try again.')}
 };
 $('out').addEventListener('click',stop);
-load();
+function show(v){document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='upi')stop()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{say('');show(b.dataset.v);load()});
+$('brk').onclick=()=>run(db.rpc('break_jar'),'Moved to balance');
+$('chg').onclick=()=>run(db.auth.updateUser({password:$('np').value}),'Password changed');
+$('copy').onclick=()=>navigator.clipboard.writeText($('uid').textContent.replace('UPI ID: ','')).then(()=>say('Copied'));
+show(linked?'upi':'home');load();
 </script></body></html>
