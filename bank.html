@@ -23,11 +23,18 @@ nav{display:flex;flex-direction:column}nav button{background:#fff;color:#14213d;
 #msg{min-height:1.5em;font-weight:600;color:#b84d00;text-align:center;margin:0 0 8px}
 footer{text-align:center;color:#66728f;font-size:.8rem;padding:20px}
 @media(max-width:700px){#app{display:block}nav{flex-direction:row;overflow-x:auto;gap:6px;position:sticky;top:0;background:#eef2f9}nav button{width:auto;white-space:nowrap}}
+#done{position:fixed;inset:0;background:#14213dcc;display:grid;place-items:center;padding:20px;z-index:5;text-align:center}#done .c{width:min(340px,100%)}
+.tick{width:70px;height:70px;margin:0 auto 12px;border-radius:50%;background:#168a45;color:#fff;font:700 40px/70px sans-serif}
+#hist div.cr{color:#168a45}
 </style></head><body>
 <header><b>Udaan Bank</b><small>NetBanking</small></header>
 <main>
 <p id="msg" role="status"></p>
-<div id="auth" class="c"><h3>Welcome</h3><input id="name" placeholder="Full name (new accounts only)"><input id="email" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Udaan password"><button id="in">Log in</button><button id="up" class="s">Open new account</button></div>
+<div id="auth" class="c">
+<form id="lf"><h3>Log in</h3><input id="email" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required><button>Log in</button><p>New to Udaan? <a href="#" id="toUp">Create account</a></p></form>
+<form id="sf" hidden><h3>Create account</h3><input id="name" placeholder="Full name" required><input id="se" type="email" placeholder="Email" required><input id="sp1" type="password" placeholder="Create a password (6+ characters)" minlength="6" required><input id="sp2" type="password" placeholder="Confirm password" required><button>Create account</button><p>Already have an account? <a href="#" id="toIn">Log in</a></p></form>
+</div>
+<div id="done" hidden><div class="c"><div class="tick">✓</div><h3 id="dt"></h3><p id="dd"></p><button id="ok">Done</button></div></div>
 <div id="app" hidden>
 <nav><button data-v="home">Accounts</button><button data-v="upi">UPI &amp; QR</button><button data-v="dep">Deposits</button><button data-v="book">Passbook</button><button data-v="me">Profile</button><button data-v="staff" id="stab" hidden>Staff desk</button></nav>
 <div>
@@ -36,7 +43,7 @@ footer{text-align:center;color:#66728f;font-size:.8rem;padding:20px}
 <div class="c"><h3>Quick services</h3><div class="q"><button data-v="upi">Send money</button><button data-v="upi">Scan QR</button><button data-v="dep">Open FD</button><button data-v="book">Passbook</button></div></div>
 </section>
 <section data-p="upi">
-<div class="c"><h3>Send money</h3><input id="to" placeholder="UPI ID or account number"><input id="amt" type="number" placeholder="Amount (₹)"><button id="send">Pay</button></div>
+<div class="c"><h3>Send money</h3><input id="to" placeholder="UPI ID or account number"><input id="amt" type="number" placeholder="Amount (₹)"><input id="rem" maxlength="60" placeholder="Add a remark (e.g. lunch)"><button id="send">Pay</button></div>
 <div class="c"><h3>Scan and pay</h3><button id="scan">Scan QR with camera</button><div id="reader"></div></div>
 <div class="c"><h3>My QR</h3><div id="qr"></div><button id="copy" class="s">Copy my UPI ID</button></div>
 </section>
@@ -44,7 +51,7 @@ footer{text-align:center;color:#66728f;font-size:.8rem;padding:20px}
 <div class="c"><h3>Fixed Deposit (7% a year)</h3><input id="fa" type="number" placeholder="Amount (₹)"><input id="fy" type="number" placeholder="Years (1-10)"><button id="fd">Open FD</button><div id="fds"></div></div>
 <div class="c"><h3>Goal Jar</h3><p id="jar"></p><button id="brk" class="s">Move jar money to balance</button></div>
 </section>
-<section data-p="book"><div class="c"><h3>Passbook (last 15)</h3><div id="hist"></div></div></section>
+<section data-p="book"><div class="c"><h3>Transaction history</h3><div id="hist"></div></div></section>
 <section data-p="me"><div class="c"><h3>Profile</h3><p id="info"></p><input id="np" type="password" placeholder="New password"><button id="chg">Change password</button><button id="out" class="s">Log out</button></div></section>
 <section data-p="staff"><div id="staff" class="c"><h3>Staff desk</h3><div id="people"></div></div></section>
 </div></div>
@@ -66,8 +73,8 @@ async function load(){
  $('who').textContent=me.name+(me.frozen?' (account frozen)':'');
  $('bal').textContent=inr(me.balance);$('ano').textContent=me.acct;$('jar').textContent='Saved from round-ups: '+inr(me.jar);
  $('info').textContent=me.name+' · '+user.email+' · '+me.role;
- const t=await db.from('txns').select().eq('user_id',user.id).order('id',{ascending:false}).limit(15);
- $('hist').textContent='';(t.data||[]).forEach(x=>el('div',new Date(x.at).toLocaleDateString('en-IN')+' · '+x.note+' · '+(x.amount>0?'+':'')+inr(x.amount),$('hist')));
+ const t=await db.from('txns').select().eq('user_id',user.id).order('id',{ascending:false}).limit(30);
+ $('hist').textContent='';(t.data||[]).forEach(x=>el('div',new Date(x.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · '+x.note+' · '+(x.amount>0?'+':'')+inr(x.amount),$('hist')).className=x.amount>0?'cr':'');
  const f=await db.from('fds').select().eq('user_id',user.id);
  $('fds').textContent='';(f.data||[]).forEach(x=>el('div','₹'+x.amount+' for '+x.years+' yr → ₹'+x.maturity,$('fds')));
  $('qr').textContent='';new QRCode($('qr'),{text:location.origin+location.pathname+'?to='+me.acct,width:200,height:200});
@@ -81,10 +88,30 @@ async function load(){
   el('button',p.frozen?'Unfreeze':'Freeze',d).onclick=()=>act(null,!p.frozen)});
 }
 const creds=()=>({email:$('email').value.trim(),password:$('pw').value});
-$('in').onclick=()=>run(db.auth.signInWithPassword(creds()),'Logged in');
-$('up').onclick=()=>run(db.auth.signUp({...creds(),options:{data:{name:$('name').value.trim()}}}),'Account created');
+const swap=up=>{$('lf').hidden=up;$('sf').hidden=!up;say('')};
+$('toUp').onclick=e=>{e.preventDefault();swap(true)};$('toIn').onclick=e=>{e.preventDefault();swap(false)};
+$('lf').onsubmit=e=>{e.preventDefault();run(db.auth.signInWithPassword(creds()),'')};
+$('sf').onsubmit=async e=>{e.preventDefault();if($('sp1').value!==$('sp2').value)return say('Passwords do not match');
+ await run(db.auth.signUp({email:$('se').value.trim(),password:$('sp1').value,options:{data:{name:$('name').value.trim()}}}),'Account created');$('sf').reset()};
 $('out').onclick=()=>run(db.auth.signOut(),'Logged out');
-$('send').onclick=()=>run(db.rpc('pay',{to_acct:acctOf($('to').value),amt:+$('amt').value}),'Payment sent');
+$('send').onclick=async()=>{
+ const to=acctOf($('to').value),amt=+$('amt').value,rem=$('rem').value.trim();$('send').disabled=true;
+ const{error}=await db.rpc('pay',{to_acct:to,amt,remark:rem});$('send').disabled=false;
+ if(error)return say(error.message);
+ say('');done('Payment successful',inr(amt)+' sent to '+to.toUpperCase()+(rem?' · "'+rem+'"':'')+' · '+new Date().toLocaleString('en-IN'));
+ ['to','amt','rem'].forEach(i=>$(i).value='');await load()};
+const done=(t,d)=>{$('dt').textContent=t;$('dd').textContent=d;$('done').hidden=false};
+$('ok').onclick=()=>$('done').hidden=true;
+let seen,owner;
+async function watch(){
+ const{data:{session}}=await db.auth.getSession();if(!session){seen=owner=undefined;$('done').hidden=true;return}
+ const id=session.user.id;if(id!==owner){owner=id;seen=undefined}
+ const{data,error}=await db.from('txns').select().eq('user_id',id).order('id',{ascending:false}).limit(10);if(error)return;
+ const top=data.length?data[0].id:0;
+ if(seen!==undefined&&top>seen){const got=data.filter(x=>x.id>seen&&x.amount>0&&x.note.startsWith('Received'));
+  if(got.length){done('Money received',got.map(x=>inr(x.amount)+' · '+x.note).join(' | '));load()}}
+ seen=top}
+setInterval(watch,5000);watch();
 $('fd').onclick=()=>run(db.rpc('open_fd',{amt:+$('fa').value,yrs:+$('fy').value}),'FD opened');
 const acctOf=v=>v.trim().replace(/@udaan$/i,'');
 const fill=a=>{$('to').value=a+'@udaan';say('Receiver filled. Log in if needed, enter an amount and tap Pay.')};
