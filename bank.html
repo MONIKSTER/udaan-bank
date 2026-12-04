@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Udaan Bank (school project) – Play-money banking</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f6f8fc;color:#14213d;max-width:640px;margin:auto;padding:16px}
+.c{background:#fff;border:1px solid #d9e0ee;border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #d9e0ee;margin:4px 0;width:100%;box-sizing:border-box}
+button{background:#1f3a93;color:#fff;cursor:pointer}.w{background:#fff1e6;border-color:#e8650a}[hidden]{display:none}
+</style></head><body>
+<h1>Udaan Bank</h1>
+<div class="c w">School project. All money is fake. Never enter real bank details or a password you use elsewhere.</div>
+<p id="msg" role="status"></p>
+<div id="auth" class="c"><input id="name" placeholder="Name (new accounts)"><input id="email" type="email" placeholder="Email (a made-up one is fine)"><input id="pw" type="password" placeholder="New project-only password"><button id="in">Log in</button><button id="up">Create account</button></div>
+<div id="app" hidden>
+<div class="c"><b id="who"></b><div id="bal"></div><button id="out">Log out</button></div>
+<div class="c"><h3>My QR (receive play money)</h3><div id="qr" style="background:#fff;padding:16px;width:max-content;margin:auto"></div><p id="uid"></p></div>
+<div class="c"><h3>Scan and pay</h3><button id="scan">Scan QR with camera</button><div id="reader"></div></div>
+<div class="c"><h3>Send money</h3><input id="to" placeholder="Play UPI ID or account number"><input id="amt" type="number" placeholder="Amount"><button id="send">Pay</button></div>
+<div class="c"><h3>Fixed Deposit (7%)</h3><input id="fa" type="number" placeholder="Amount"><input id="fy" type="number" placeholder="Years (1-10)"><button id="fd">Open FD</button><div id="fds"></div></div>
+<div class="c"><h3>History</h3><div id="hist"></div></div>
+<div id="staff" class="c" hidden><h3>Employee dashboard</h3><div id="people"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+async function run(p,ok){const{error}=await p;say(error?error.message:ok);await load()}
+async function load(){
+ const{data:{user}}=await db.auth.getUser();$('auth').hidden=!!user;$('app').hidden=!user;
+ if(!user){['hist','fds','people'].forEach(i=>$(i).textContent='');$('staff').hidden=true;return}
+ const{data:me,error}=await db.from('profiles').select().eq('id',user.id).single();if(error)return say(error.message);
+ $('who').textContent=me.name+' · '+me.acct+(me.frozen?' (frozen)':'');
+ $('bal').textContent='Balance ₹'+me.balance+' · Goal Jar ₹'+me.jar;
+ const t=await db.from('txns').select().eq('user_id',user.id).order('id',{ascending:false}).limit(15);
+ $('hist').textContent='';(t.data||[]).forEach(x=>el('div',x.note+': ₹'+x.amount,$('hist')));
+ const f=await db.from('fds').select().eq('user_id',user.id);
+ $('fds').textContent='';(f.data||[]).forEach(x=>el('div','₹'+x.amount+' for '+x.years+' yr → ₹'+x.maturity,$('fds')));
+ $('qr').textContent='';new QRCode($('qr'),{text:location.origin+location.pathname+'?to='+me.acct,width:200,height:200});
+ $('uid').textContent='Play UPI ID: '+me.acct+'@udaan';
+ $('staff').hidden=me.role!=='employee';$('people').textContent='';
+ if(me.role!=='employee')return;
+ const a=await db.from('profiles').select().order('name');
+ (a.data||[]).forEach(p=>{const d=el('div','',$('people'));el('p',p.name+' · '+p.acct+' · ₹'+p.balance,d);
+  const act=(c,z)=>run(db.rpc('staff_action',{target:p.id,credit:c,set_frozen:z}),'Updated');
+  el('button','Add ₹1000',d).onclick=()=>act(1000,null);
+  el('button',p.frozen?'Unfreeze':'Freeze',d).onclick=()=>act(null,!p.frozen)});
+}
+const creds=()=>({email:$('email').value.trim(),password:$('pw').value});
+$('in').onclick=()=>run(db.auth.signInWithPassword(creds()),'Logged in');
+$('up').onclick=()=>run(db.auth.signUp({...creds(),options:{data:{name:$('name').value.trim()}}}),'Account created');
+$('out').onclick=()=>run(db.auth.signOut(),'Logged out');
+$('send').onclick=()=>run(db.rpc('pay',{to_acct:acctOf($('to').value),amt:+$('amt').value}),'Payment sent');
+$('fd').onclick=()=>run(db.rpc('open_fd',{amt:+$('fa').value,yrs:+$('fy').value}),'FD opened');
+const acctOf=v=>v.trim().replace(/@udaan$/i,'');
+const fill=a=>{$('to').value=a+'@udaan';say('Receiver filled. Log in if needed, enter an amount and tap Pay.')};
+const linked=new URLSearchParams(location.search).get('to');if(linked)fill(linked);
+let cam;
+async function stop(){const c=cam;cam=null;$('scan').textContent='Scan QR with camera';if(c){await c.stop();c.clear()}}
+$('scan').onclick=async()=>{
+ if(cam)return stop();
+ const c=new Html5Qrcode('reader');
+ try{await c.start({facingMode:'environment'},{fps:10,qrbox:220},text=>{
+  let a;try{a=new URL(text).searchParams.get('to')}catch(e){}
+  if(!a)return say('Not an Udaan QR');
+  stop();fill(a);$('amt').focus()});cam=c;$('scan').textContent='Stop camera'}
+ catch(e){say('Camera did not start. Allow camera permission and try again.')}
+};
+$('out').addEventListener('click',stop);
+load();
+</script></body></html>

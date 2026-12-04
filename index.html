@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Udaan Bank – Your dreams take flight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f8fc;--surface:#fff;--ink:#14213d;--mute:#55627f;--blue:#1f3a93;--orange:#e8650a;--line:#d9e0ee;--on-blue:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1426;--surface:#162040;--ink:#eef2fb;--mute:#a4b0cc;--blue:#8fa8ff;--orange:#ff8a3d;--line:#2a3763;--on-blue:#0d1426}}
+:root[data-theme="dark"]{--bg:#0d1426;--surface:#162040;--ink:#eef2fb;--mute:#a4b0cc;--blue:#8fa8ff;--orange:#ff8a3d;--line:#2a3763;--on-blue:#0d1426}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.sans{font-family:Sora,system-ui,sans-serif}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 .4em;line-height:1.2}
+h3{margin:0 0 .3em;font-size:1.1rem}
+p{margin:.3em 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+header.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px;overflow-x:auto}
+.brand{display:flex;align-items:center;gap:8px;font:800 1.1rem Sora,sans-serif;text-decoration:none;color:var(--blue);white-space:nowrap}
+.nav a.l{font:600 .85rem Sora,sans-serif;color:var(--mute);text-decoration:none;white-space:nowrap}
+.nav a.l:hover{color:var(--orange)}
+.hero{padding:72px 0 56px;border:0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:0 0 .4em;font-weight:800}
+.hero p{font-size:1.15rem;color:var(--mute)}
+.btn{display:inline-block;background:var(--orange);color:#fff;font:600 .95rem Sora,sans-serif;padding:12px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue);margin-left:8px}
+.btn:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{font:600 .8rem Sora,sans-serif;color:var(--orange)}
+ul{padding-left:1.1em;margin:.4em 0}
+li{margin:.25em 0}
+/* phone mock */
+.phone{width:min(270px,100%);margin:0 auto;border:3px solid var(--blue);border-radius:30px;padding:18px;background:var(--surface)}
+.phone .bal{font:800 1.9rem Sora,sans-serif}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:68%;background:var(--orange)}
+.pb{display:flex;gap:8px}
+.pb span{flex:1;text-align:center;background:var(--blue);color:var(--on-blue);border-radius:8px;padding:8px 0;font:600 .8rem Sora,sans-serif}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 .9rem Sora,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+/* calc */
+label{display:block;font:600 .85rem Sora,sans-serif;margin:12px 0 4px}
+input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.big{font:800 2rem Sora,sans-serif;color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface)}
+th,td{padding:12px 14px;border:1px solid var(--line);text-align:left}
+th{font-family:Sora,sans-serif;font-size:.9rem}
+td.us{font-weight:600;color:var(--blue)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+.cta{background:var(--blue);color:var(--on-blue);text-align:center;border-radius:16px;padding:48px 20px}
+.cta h2{margin-bottom:.3em}
+#form-ok{display:none;margin-top:12px;font:600 .95rem Sora,sans-serif}
+.top{background:var(--blue);color:var(--on-blue);font:600 .8rem Sora,sans-serif}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:7px 20px;flex-wrap:wrap}
+.q{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.q a{text-decoration:none;text-align:center;font:600 .9rem Sora,sans-serif;padding:16px 8px;background:var(--surface);border:1px solid var(--line);border-radius:10px}.q a:hover{border-color:var(--orange)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font:600 .95rem Sora,sans-serif}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative}.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font:700 .9rem/30px Sora,sans-serif;text-align:center}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.hero{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Play-money banking</span><span>Fictional bank for a finance class project</span></div></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Udaan Bank home">
+<img src="data:image/png;base64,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" width="34" height="34" alt="" style="display:block">
+Udaan Bank</a>
+<a class="l" href="#services">Accounts</a><a class="l" href="#fd">FD calculator</a><a class="l" href="#digital">Digital banking</a><a class="l" href="#features">Special features</a><a class="l" href="#why">Why Udaan</a><a class="l" href="#upi">UPI setup</a><a class="l" href="#safety">Safety</a><a class="l" href="#help">Help</a><a class="l" href="#open">Open account</a><a class="btn" href="#login" style="padding:7px 14px;margin-left:auto">Login</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Your dreams take flight.</h1>
+<p>Udaan means flight. We are a bank built for students and young earners: no fees on student accounts, savings that happen automatically, and money lessons inside the app.</p>
+<a class="btn" href="#open">Open your account</a><a class="btn alt" href="#fd">Try the FD calculator</a>
+</div>
+<div class="phone" aria-label="Sample app screen">
+<div class="sans" style="font-size:.8rem;color:var(--mute)">Good morning, Asha</div>
+<div class="bal">₹12,480</div>
+<div style="font-size:.85rem;color:var(--mute)">Goal Jar: Laptop (68%)</div>
+<div class="bar"><i></i></div>
+<div class="pb"><span>Pay</span><span>Scan QR</span><span>Cards</span></div>
+</div>
+</div></section>
+
+<section style="padding:24px 0;border:0"><div class="wrap"><div class="q"><a href="#open">Open account</a><a href="#upi">Pay with UPI</a><a href="#fd">FD calculator</a><a href="#features">Goal Jars</a><a href="#help">Find branch or ATM</a><a href="#safety">Report fraud</a></div></div></section>
+
+<section id="services"><div class="wrap">
+<h2>Three accounts, one simple idea</h2>
+<p>Rates are illustrative for a classroom project. Compare with real bank rates before citing them.</p>
+<div class="tabs" role="tablist" aria-label="Accounts">
+<button role="tab" aria-selected="true" data-t="0">Savings Account</button>
+<button role="tab" aria-selected="false" data-t="1">Fixed Deposit</button>
+<button role="tab" aria-selected="false" data-t="2">Student Account</button>
+</div>
+<div class="card" id="tabbody"></div>
+</div></section>
+
+<section id="fd"><div class="wrap">
+<h2>See what your Fixed Deposit earns</h2>
+<p>Interest is compounded quarterly, the common practice for Indian FDs.</p>
+<div class="card two">
+<div>
+<label for="amt">Amount: <span id="amtv"></span></label>
+<input id="amt" type="range" min="1000" max="500000" step="1000" value="10000">
+<label for="rate">Interest rate: <span id="ratev"></span></label>
+<input id="rate" type="range" min="5" max="8" step="0.1" value="7">
+<label for="yrs">Time: <span id="yrsv"></span></label>
+<input id="yrs" type="range" min="1" max="10" step="1" value="1">
+</div>
+<div>
+<div class="sans" style="color:var(--mute);font-size:.85rem">You get at maturity</div>
+<div class="big" id="mat"></div>
+<p>Interest earned: <strong id="int"></strong></p>
+<p style="color:var(--mute);font-size:.9rem">Formula: A = P × (1 + r/4)<sup>4t</sup>. Example: ₹10,000 at 7% for 1 year gives about ₹10,719.</p>
+</div>
+</div>
+</div></section>
+
+<section id="digital"><div class="wrap">
+<h2>Digital banking, built for your phone</h2>
+<div class="grid">
+<div class="card"><h3>UPI and QR payments</h3><p>Pay by QR, phone number or UPI ID. Split bills with friends and request money in two taps. Runs on NPCI’s UPI rails.</p><span class="tag">Security: UPI PIN on every payment</span></div>
+<div class="card"><h3>Mobile banking</h3><p>Check balance, send money, book an FD, and block or unblock your card from one app. Spending graphs show where your money goes.</p><span class="tag">Security: fingerprint or face login</span></div>
+<div class="card"><h3>Internet banking</h3><p>Use the web portal for NEFT, RTGS and IMPS transfers, statements and interest certificates.</p><span class="tag">Security: OTP on new payees</span></div>
+<div class="card"><h3>Debit and credit cards</h3><p>RuPay debit card with contactless pay and an international-use switch. Starter credit card for ages 18+, backed by income proof or an FD.</p><span class="tag">Security: instant on/off in the app</span></div>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>Three features other banks don’t do well</h2>
+<div class="grid">
+<div class="card"><h3>Goal Jars</h3><p>Every payment rounds up to the next ₹10 and the change goes into your goal. Try it:</p>
+<label for="spend">Payment amount (₹)</label><input id="spend" type="number" min="1" value="47">
+<p style="margin-top:10px">Paid <strong id="sp"></strong>, saved <strong id="sv" style="color:var(--orange)"></strong> into your jar.</p></div>
+<div class="card"><h3>Money School</h3><p>Short lessons and quizzes on budgeting, investing and credit scores. Finish a course to earn points that unlock fee waivers and a better FD rate.</p></div>
+<div class="card"><h3>Family Link</h3><p>Parents set spending limits and get instant alerts. Limits loosen as the student grows, and the account upgrades automatically at 18.</p></div>
+</div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2>Why choose Udaan?</h2>
+<p><strong>Problem:</strong> most banks aren’t designed for first-time customers. Fees are high, apps are confusing, and nobody teaches money skills. <strong>Solution:</strong> Udaan is built for young people from day one.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Typical bank</th><th>Udaan Bank</th></tr>
+<tr><th>Student fees</th><td>Minimum balance and charges</td><td class="us">Zero balance, zero fees</td></tr>
+<tr><th>Saving tools</th><td>Manual transfers</td><td class="us">Automatic round-up Goal Jars</td></tr>
+<tr><th>Financial education</th><td>None</td><td class="us">Money School with rewards</td></tr>
+<tr><th>Parent involvement</th><td>Joint account only</td><td class="us">Family Link controls and alerts</td></tr>
+<tr><th>App experience</th><td>Crowded menus</td><td class="us">Simple, built for first-timers</td></tr>
+</table></div>
+</div></section>
+
+<section id="upi"><div class="wrap">
+<h2>Set up UPI in four steps</h2>
+<ol class="steps"><li>Download the Udaan app and log in with your registered mobile number.</li><li>Link your Udaan account. You get a UPI ID such as name@udaan.</li><li>Set your 6-digit UPI PIN using your debit card details or Aadhaar OTP.</li><li>Scan any QR or enter a phone number or UPI ID, then approve with your PIN.</li></ol>
+<div class="grid"><div class="card"><h3>Scan and pay</h3><p>Shops, bills, school fees and recharges.</p></div><div class="card"><h3>Split and request</h3><p>Share a bill with friends or ask for money.</p></div><div class="card"><h3>Minors</h3><p>Student accounts get capped limits set by a parent.</p></div></div>
+</div></section>
+
+<section id="login"><div class="wrap"><h2>Login</h2><p>Customers and employees sign in here. Play money only.</p><a class="btn" href="bank.html">Log in or create account</a></div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help and FAQs</h2>
+<details><summary>How do I find a branch or ATM?</summary><p>Udaan is digital first. In the app, open Locate Us to see partner branches and ATMs near you.</p></details>
+<details><summary>What is the minimum balance for students?</summary><p>None. The Student Savings Account has zero balance and zero fees.</p></details>
+<details><summary>How do I block a lost card?</summary><p>Open the app, go to Cards, and switch the card off instantly. Then call customer care.</p></details>
+<details><summary>Is my money safe?</summary><p>Deposits are insured up to ₹5 lakh per depositor through DICGC, as with banks regulated by the RBI.</p></details>
+<details><summary>How does Udaan make money?</summary><p>From the gap between loan and deposit interest, small card fees and partnerships.</p></details>
+</div></section>
+
+<section id="safety"><div class="wrap">
+<h2>Safe by design</h2>
+<div class="grid">
+<div class="card"><h3>Regulated</h3><p>Licensed and supervised by the Reserve Bank of India (RBI).</p></div>
+<div class="card"><h3>Insured deposits</h3><p>Deposits are insured up to ₹5 lakh per depositor through DICGC.</p></div>
+<div class="card"><h3>Fraud protection</h3><p>OTP, biometric login and instant alerts. Report fraud quickly and RBI rules limit your liability.</p></div>
+</div>
+</div></section>
+
+<section id="open"><div class="wrap"><div class="cta"><h2>Open your account today</h2><p style="margin:0 auto 18px">Get 500 in play rupees to try it.</p><a class="btn" href="bank.html">Open account</a></div></div></section>
+</main>
+<footer><div class="wrap">Udaan Bank is a fictional bank created for a finance education project. Rates and features are illustrative and not an offer of any financial product.</div></footer>
+
+<script>
+var T=[
+{h:"Savings Account",b:["Minimum balance ₹1,000, or zero with a monthly direct deposit","Interest about 3% to 3.5% a year, on the daily balance","Free RuPay debit card, free UPI and e-statements"],w:"For everyone who wants a simple account to save and spend."},
+{h:"Fixed Deposit",b:["Tenure from 7 days to 10 years","Interest about 6.5% to 7.5% a year, plus 0.5% extra for senior citizens","Premature withdrawal and auto-renewal; a 5-year tax-saver option"],w:"For money you can leave untouched to earn more."},
+{h:"Student Savings Account",b:["Zero balance and zero fees","Linked to a parent or guardian for minors, as RBI norms require","Spending limits, instant parent alerts, education-loan guidance and book discounts"],w:"For school and college students, upgrading automatically at 18."}];
+function show(i){var t=T[i];document.getElementById("tabbody").innerHTML="<h3>"+t.h+"</h3><p>"+t.w+"</p><ul>"+t.b.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
+document.querySelectorAll(".tabs button").forEach(function(b,j){b.setAttribute("aria-selected",j==i)})}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){show(+b.dataset.t)}});show(0);
+var inr=function(n){return"₹"+Math.round(n).toLocaleString("en-IN")};
+function fd(){var p=+amt.value,r=+rate.value,t=+yrs.value,a=p*Math.pow(1+r/400,4*t);
+amtv.textContent=inr(p);ratev.textContent=r.toFixed(1)+"% a year";yrsv.textContent=t+(t>1?" years":" year");mat.textContent=inr(a);int.textContent=inr(a-p)}
+["amt","rate","yrs"].forEach(function(i){document.getElementById(i).oninput=fd});fd();
+function ru(){var s=Math.max(0,+spend.value||0),c=Math.ceil(s/10)*10;sp.textContent="₹"+s;sv.textContent="₹"+(c-s)+" (rounded to ₹"+c+")"}
+spend.oninput=ru;ru();
+</script>
+</body>
+</html>
